@@ -341,8 +341,7 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
         SoftApConfiguration.Builder configBuilder = new SoftApConfiguration.Builder(currentConfig);
         if (!isCatalystEnabled()) {
             configBuilder.setSsid(mSSIDPreferenceController.getSSID());
-            configBuilder.setAutoShutdownEnabled(
-                    mWifiTetherAutoOffPreferenceController.isEnabled());
+            mWifiTetherAutoOffPreferenceController.updateConfig(configBuilder);
         }
         int securityType =
                 mWifiTetherViewModel.isSpeedFeatureAvailable()
@@ -364,6 +363,7 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
     private void updateDisplayWithNewConfig() {
         if (!isCatalystEnabled()) {
             use(WifiTetherSSIDPreferenceController.class).updateDisplay();
+            use(WifiTetherAutoOffPreferenceController.class).updateDisplay();
         }
         use(WifiTetherSecurityPreferenceController.class).updateDisplay();
         use(WifiTetherPasswordPreferenceController.class).updateDisplay();
