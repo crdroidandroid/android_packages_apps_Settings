@@ -1014,6 +1014,13 @@ public class FingerprintSettings extends SubSettings {
 
         private void setupFingerprintUnlockCategoryPreferencesForScreenOffUnlock() {
             mScreenOffUnlockUdfpsPreference = findPreference(KEY_SCREEN_OFF_FINGERPRINT_UNLOCK);
+            if (mScreenOffUnlockUdfpsPreference == null) {
+                return;
+            }
+            if (mScreenOffUnlockUdfpsPreferenceController == null) {
+                mScreenOffUnlockUdfpsPreference.setVisible(false);
+                return;
+            }
             mScreenOffUnlockUdfpsPreference.setChecked(
                     mScreenOffUnlockUdfpsPreferenceController.isChecked());
             mScreenOffUnlockUdfpsPreference.setOnPreferenceChangeListener(
