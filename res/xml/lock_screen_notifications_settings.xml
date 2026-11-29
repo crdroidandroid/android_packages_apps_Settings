@@ -51,6 +51,7 @@
 
         <SwitchPreferenceCompat
             android:key="lock_screen_notification_show_viewed_toggle"
+            android:title="@string/lock_screen_notification_show_viewed_notifs"
             settings:controller="com.android.settings.notification.LockScreenNotificationShowViewedController" />
 
         <SwitchPreferenceCompat
