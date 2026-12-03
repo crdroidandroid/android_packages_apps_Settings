@@ -163,8 +163,13 @@
         android:order="-350"
         settings:controller="com.android.settings.widget.SystemAdvancedCategoryController">
 
-        <com.android.settings.spa.preference.ComposePreference
+        <com.android.settingslib.RestrictedPreference
             android:key="developer_options"
+            android:title="@string/development_settings_title"
+            android:icon="@drawable/ic_settings_development"
+            android:fragment="com.android.settings.development.DevelopmentSettingsDashboardFragment"
+            settings:userRestriction="no_debugging_features"
+            settings:useAdminDisabledSummary="true"
             settings:controller="com.android.settings.system.DeveloperOptionsController"/>
 
     </PreferenceCategory>
