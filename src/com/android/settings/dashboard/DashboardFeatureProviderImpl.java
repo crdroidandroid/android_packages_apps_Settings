@@ -43,9 +43,7 @@ import android.content.Context;
 import android.content.IContentProvider;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
-import android.graphics.drawable.LayerDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -69,7 +67,6 @@ import com.android.crdroid.utils.IconTinterUtils;
 
 import com.android.settings.R;
 import com.android.settings.SettingsActivity;
-import com.android.settings.Utils;
 import com.android.settings.activityembedding.ActivityEmbeddingRulesController;
 import com.android.settings.activityembedding.ActivityEmbeddingUtils;
 import com.android.settings.dashboard.profileselector.ProfileSelectDialog;
@@ -86,8 +83,6 @@ import com.android.settingslib.drawer.DashboardCategory;
 import com.android.settingslib.drawer.Tile;
 import com.android.settingslib.drawer.TileUtils;
 import com.android.settingslib.utils.ThreadUtils;
-import com.android.settingslib.widget.AdaptiveIcon;
-import com.android.settingslib.widget.SettingsThemeHelper;
 
 import com.google.common.collect.Iterables;
 
@@ -529,42 +524,14 @@ public class DashboardFeatureProviderImpl implements DashboardFeatureProvider {
                 preference.setIcon(null);
                 return;
             }
-            // Handle homepage icons
-            if (TextUtils.equals(tile.getCategory(), CategoryKey.CATEGORY_HOMEPAGE)) {
-                // Skip tinting and Adaptive Icon transformation for homepage account type raw icons
-                if (TextUtils.equals(tile.getGroupKey(), TOP_LEVEL_ACCOUNT_CATEGORY)
-                        && iconPackage == null) {
-                    preference.setIcon(iconDrawable);
-                    return;
-                }
-            }
             preference.setIcon(iconDrawable);
+            if (TextUtils.equals(tile.getCategory(), CategoryKey.CATEGORY_HOMEPAGE)
+                    && TextUtils.equals(tile.getGroupKey(), TOP_LEVEL_ACCOUNT_CATEGORY)
+                    && iconPackage == null) {
+                return;
+            }
             IconTinterUtils.tintSinglePreferenceIcon(preference, preference.getContext());
         }, new Handler(Looper.getMainLooper()));
-    }
-
-    private Drawable getExpressiveHomepageIcon(Tile tile, Drawable iconDrawable,
-            @Nullable String iconPackage) {
-        // Normalize icon size
-        LayerDrawable drawable = new LayerDrawable(new Drawable[] {iconDrawable});
-        int size = mContext.getResources().getDimensionPixelSize(R.dimen.dashboard_tile_image_size);
-        drawable.setLayerSize(0, size, size);
-
-        // Account-type raw image
-        if (TextUtils.equals(tile.getGroupKey(), TOP_LEVEL_ACCOUNT_CATEGORY)
-                && iconPackage == null) {
-            return drawable;
-        }
-
-        ColorScheme scheme = getColorScheme(tile);
-        return getRoundedIcon(drawable, scheme.foregroundColor, scheme.backgroundColor);
-    }
-
-    private Drawable getRoundedIcon(Drawable iconDrawable, int fgColorId, int bgColorId) {
-        iconDrawable.setTint(mContext.getColor(fgColorId));
-        AdaptiveIcon roundedIcon = new AdaptiveIcon(mContext, iconDrawable);
-        roundedIcon.setBackgroundColor(mContext.getColor(bgColorId));
-        return roundedIcon;
     }
 
     @VisibleForTesting

@@ -216,8 +216,7 @@ public class VolumeSliderPreference extends RestrictedSliderPreference {
         } else {
             base = getIcon();
         }
-        final Drawable tinted = IconTinterUtils.tintDrawable(base, getKey(), getContext());
-        mIconView.setImageDrawable(tinted != null ? tinted : base);
+        mIconView.setImageDrawable(IconTinterUtils.tintDrawable(base, getKey(), getContext()));
     }
 
     public void showIcon(int resId) {

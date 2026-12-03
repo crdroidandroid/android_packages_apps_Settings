@@ -155,7 +155,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.system.SystemDashboardFragment"
-            android:icon="@drawable/ic_settings_system_dashboard_white"
+            android:icon="@drawable/ic_settings_system_dashboard_filled"
             android:key="top_level_system"
             android:order="-20"
             android:title="@string/header_category_system"
@@ -164,7 +164,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"
-            android:icon="@drawable/ic_settings_about_device"
+            android:icon="@drawable/ic_settings_about_device_filled"
             android:key="top_level_about_device"
             android:order="-10"
             android:title="@string/about_settings"
@@ -229,7 +229,7 @@
                 is ready to display user's accounts instead of AccountDashboardFragment. -->
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.backup.AccountsAndBackupDashboardFragment"
-            android:icon="@drawable/ic_homepage_accounts_and_backup"
+            android:icon="@drawable/ic_settings_accounts_and_backup_filled"
             android:key="top_level_accounts_and_backup"
             android:order="-5"
             android:title="@string/accounts_and_backup_title"
@@ -241,7 +241,7 @@
             android:key="top_level_supervision"
             android:title="@string/supervision_settings_title"
             android:summary="@string/supervision_settings_summary"
-            android:icon="@drawable/ic_account_child_invert_expressive"
+            android:icon="@drawable/ic_account_child_invert"
             android:order="5"
             settings:highlightableMenuKey="@string/menu_key_supervision"
             settings:controller="com.android.settings.supervision.TopLevelSupervisionPreferenceController"/>
@@ -273,7 +273,7 @@
             settings:controller="com.android.settings.accessibility.TopLevelAccessibilityPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
-            android:icon="@drawable/ic_help"
+            android:icon="@drawable/ic_help_filled"
             android:key="top_level_support"
             android:order="-10"
             android:title="@string/page_tab_title_support"
