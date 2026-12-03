@@ -496,6 +496,7 @@ public abstract class DashboardFragment extends SettingsPreferenceFragment
         displayResourceTiles();
 
         refreshDashboardTiles(tag);
+        IconTinterUtils.tintIcons(getPreferenceScreen(), getContext());
 
         final Activity activity = getActivity();
         if (activity != null) {
@@ -647,7 +648,6 @@ public abstract class DashboardFragment extends SettingsPreferenceFragment
             Log.d(tag, "Stop waiting observers");
             pendingObservers.forEach(DynamicDataObserver::updateUi);
         }
-        IconTinterUtils.tintIcons(getPreferenceScreen(), getContext());
     }
 
     @Override

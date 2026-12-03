@@ -18,6 +18,7 @@ package com.android.settings
 
 import android.content.Intent
 import android.os.Bundle
+import com.android.crdroid.utils.IconTinterUtils
 import com.android.settings.dashboard.DashboardFragment
 import com.android.settingslib.core.instrumentation.Instrumentable
 import com.android.settingslib.metadata.EXTRA_BINDING_SCREEN_ARGS
@@ -67,5 +68,6 @@ open class CatalystFragment : DashboardFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceScreen = createPreferenceScreen()
         refreshDashboardTiles(logTag)
+        IconTinterUtils.tintIcons(preferenceScreen, context)
     }
 }
