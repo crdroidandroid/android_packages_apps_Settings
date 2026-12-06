@@ -20,6 +20,7 @@ import android.content.Context
 import androidx.lifecycle.LifecycleOwner
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
+import com.android.crdroid.utils.IconTinterUtils
 import com.android.settings.R
 import com.android.settings.core.BasePreferenceController
 import com.android.settingslib.Utils
@@ -48,6 +49,7 @@ class InternetPreferenceControllerV2(context: Context, preferenceKey: String) :
                     mContext.getDrawable(displayInfo.iconResId)?.apply {
                         setTintList(Utils.getColorAttr(mContext, android.R.attr.colorControlNormal))
                     }
+                IconTinterUtils.tintSinglePreferenceIcon(this, context)
             }
         }
     }

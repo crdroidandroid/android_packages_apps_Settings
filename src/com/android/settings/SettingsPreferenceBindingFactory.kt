@@ -17,6 +17,7 @@
 package com.android.settings
 
 import androidx.preference.Preference
+import com.android.crdroid.utils.IconTinterUtils
 import com.android.settings.restriction.PreferenceRestrictionMixin
 import com.android.settings.restriction.getRestrictionEnforcedAdmin
 import com.android.settings.restriction.hasBaseUserRestriction
@@ -48,5 +49,7 @@ class SettingsPreferenceBindingFactory : DefaultPreferenceBindingFactory() {
                 }
             }
         }
+
+        IconTinterUtils.tintSinglePreferenceIcon(preference, preference.context)
     }
 }
