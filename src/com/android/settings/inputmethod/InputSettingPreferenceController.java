@@ -24,6 +24,7 @@ import android.content.Context;
 import android.database.ContentObserver;
 import android.net.Uri;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.UserHandle;
 
 import androidx.annotation.NonNull;
@@ -47,7 +48,8 @@ public abstract class InputSettingPreferenceController extends TogglePreferenceC
     protected final MetricsFeatureProvider mMetricsFeatureProvider;
     protected FragmentManager mFragmentManager;
 
-    private final ContentObserver mContentObserver = new ContentObserver(new Handler(true)) {
+    private final ContentObserver mContentObserver = new ContentObserver(
+            Handler.createAsync(Looper.getMainLooper())) {
         @Override
         public void onChange(boolean selfChange, Uri uri) {
             if (getSettingUri().equals(uri)) {
