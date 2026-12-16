@@ -6494,9 +6494,10 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </receiver>
+        <!-- Bound by SystemUI (DozeServiceBinder) while a doze sensor gesture is enabled -->
         <service android:name="com.crdroid.settings.fragments.ui.doze.DozeService"
                 android:exported="true"
-                android:permission="crDroidDozeService">
+                android:permission="android.permission.STATUS_BAR_SERVICE">
         </service>
 
         <!-- Face enroll -->
