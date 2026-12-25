@@ -194,7 +194,9 @@ public class DataUsageSummaryPreferenceTest {
         assertThat(carrierInfo.getCurrentTextColor()).isEqualTo(
                 Utils.getColorAttrDefaultColor(mContext, android.R.attr.colorError));
         assertThat(carrierInfo.getTypeface()).isEqualTo(
-                DataUsageSummaryPreference.SANS_SERIF_MEDIUM);
+                Typeface.create(mContext.getString(
+                        com.android.internal.R.string.config_bodyFontFamilyMedium),
+                        Typeface.NORMAL));
     }
 
     @Test
