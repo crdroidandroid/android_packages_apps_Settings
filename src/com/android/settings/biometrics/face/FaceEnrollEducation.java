@@ -363,8 +363,7 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
         intent.putExtra(EXTRA_FROM_SETTINGS_SUMMARY, mFromSettingsSummary);
         BiometricUtils.copyMultiBiometricExtras(getIntent(), intent);
         final String flattenedString = getString(R.string.config_face_enroll);
-        final boolean hasExternalEnrollActivity = !TextUtils.isEmpty(flattenedString);
-        if (hasExternalEnrollActivity) {
+        if (!TextUtils.isEmpty(flattenedString)) {
             ComponentName componentName = ComponentName.unflattenFromString(flattenedString);
             intent.setComponent(componentName);
         } else {
@@ -395,17 +394,20 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
         if (!mSwitchDiversity.isChecked() && mAccessibilityEnabled) {
             FaceEnrollAccessibilityDialog dialog = FaceEnrollAccessibilityDialog.newInstance();
             dialog.setPositiveButtonListener((dialog1, which) -> {
-                startEnrollmentActivity(intent, hasExternalEnrollActivity);
+                startEnrollmentActivity(intent);
             });
             dialog.show(getSupportFragmentManager(), FaceEnrollAccessibilityDialog.class.getName());
         } else {
-            startEnrollmentActivity(intent, hasExternalEnrollActivity);
+            startEnrollmentActivity(intent);
         }
 
     }
 
-    private void startEnrollmentActivity(Intent intent, boolean hasExternalEnrollActivity) {
-        if (hasExternalEnrollActivity && mUserId != UserHandle.USER_NULL
+    private void startEnrollmentActivity(Intent intent) {
+        final ComponentName component = intent.getComponent();
+        final boolean isExternal = component != null
+                && !getPackageName().equals(component.getPackageName());
+        if (isExternal && mUserId != UserHandle.USER_NULL
                 && mUserId != UserHandle.myUserId()) {
             startActivityForResultAsUser(intent, BIOMETRIC_FIND_SENSOR_REQUEST,
                     UserHandle.of(mUserId));
